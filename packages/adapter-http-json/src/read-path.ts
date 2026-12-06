@@ -5,18 +5,26 @@ type Segment =
 
 function parseSegment(segment: string): Segment[] | null {
   const head = /^[^[\]]*/.exec(segment)?.[0] ?? ''
+  if (head.includes(']')) return null
   const segments: Segment[] = head ? [{ kind: 'property', name: head }] : []
-  for (const match of segment.matchAll(/\[([^\]]*)\]/g)) {
-    const spec = match[1] ?? ''
+  let rest = segment.slice(head.length)
+
+  while (rest.length > 0) {
+    if (rest[0] !== '[') return null
+    const close = rest.indexOf(']')
+    if (close < 0) return null
+    const spec = rest.slice(1, close)
+    if (spec.trim() === '') return null
     if (spec.startsWith(':')) {
       const end = Number(spec.slice(1))
       if (!Number.isInteger(end) || end < 0) return null
       segments.push({ kind: 'slice', end })
     } else {
       const index = Number(spec)
-      if (!Number.isInteger(index)) return null
+      if (!Number.isInteger(index) || index < 0) return null
       segments.push({ kind: 'index', index })
     }
+    rest = rest.slice(close + 1)
   }
   return segments
 }
