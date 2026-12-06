@@ -72,6 +72,13 @@ describe('readPath', () => {
     expect(readPath(value, 'a.b[1].c')).toBeUndefined()
     expect(readPath(value, '')).toBe(value)
   })
+
+  it('rejects malformed bracket paths instead of silently mapping a different field', () => {
+    const value = { items: ['first', 'second'] }
+    for (const path of ['items[', 'items[0]junk', 'items[]', 'items[-1]', 'items]']) {
+      expect(readPath(value, path), path).toBeUndefined()
+    }
+  })
 })
 
 describe('createHttpJsonAdapter normalization', () => {
