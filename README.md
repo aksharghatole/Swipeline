@@ -2,11 +2,11 @@
 
 **From any source to a ranked deck.** A swipe-first discovery toolkit for developers: connect a data source, get a ranked and swipeable deck, keep a portable history. Open source, modular, local-first.
 
-[![CI](https://github.com/JoeyHammoth/Swipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/JoeyHammoth/Swipeline/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://joeyhammoth.github.io/Swipeline/)
+[![CI](https://github.com/aksharghatole/Swipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/aksharghatole/Swipeline/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://aksharghatole.github.io/Swipeline/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](https://www.typescriptlang.org/)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/JoeyHammoth/Swipeline/badge)](https://securityscorecards.dev/viewer/?uri=github.com/JoeyHammoth/Swipeline)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/aksharghatole/Swipeline/badge)](https://securityscorecards.dev/viewer/?uri=github.com/aksharghatole/Swipeline)
 
 > **Status: pre-alpha (M0 foundation).** The repository is set up and the schemas are being reviewed. There is no publishable package yet — `@swipeline/core` is an unpublished workspace package and the quickstart below describes the v0.1 target, not something installable today. Follow the [roadmap](docs/roadmap.md) for milestone status.
 
